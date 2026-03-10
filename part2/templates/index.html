@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 2 - Student Management</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Management - Part 2</h1>
+
+        <div class="top-bar">
+            <a class="btn" href="/add">Add Student</a>
+            <a class="btn export-btn" href="/export">Export CSV</a>
+        </div>
+
+        <form method="get" action="/" class="search-form">
+            <input type="text" name="search" placeholder="Search by name..." value="{{ search }}">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Students</h3>
+                <p>{{ total_students }}</p>
+            </div>
+            <div class="stat-card">
+                <h3>Average GPA</h3>
+                <p>{{ avg_gpa }}</p>
+            </div>
+        </div>
+
+        <div class="major-stats">
+            <h3>Students by Major</h3>
+            <ul>
+                {% for major, count in stats_by_major %}
+                <li>{{ major }}: {{ count }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Major</th>
+                    <th>GPA</th>
+                    <th>Class</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{ s.student_id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.major }}</td>
+                    <td>{{ s.gpa }}</td>
+                    <td>
+                        {% if s.class_id in class_map %}
+                            {{ class_map[s.class_id].class_name }}
+                        {% else %}
+                            {{ s.class_id }}
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a class="btn-edit" href="/edit/{{ s.student_id }}">Edit</a>
+                        <a class="btn-delete" href="/delete/{{ s.student_id }}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
