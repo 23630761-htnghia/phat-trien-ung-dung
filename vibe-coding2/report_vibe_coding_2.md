@@ -82,7 +82,7 @@ Hệ thống được thiết kế thành 9 màn hình chức năng trong 1 SPA:
 
 ## 8. Link repo
 
-- Điền link GitHub repo của nhóm tại đây.
+- https://github.com/23630761-htnghia/phat-trien-ung-dung/tree/main/vibe-coding2
 
 ## 9. Thành viên nhóm
 
